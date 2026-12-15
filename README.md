@@ -54,22 +54,40 @@ the AI/clip mix bills per generation — the agent offers it as an upgrade.
 
 ## Install
 
-**Easiest:** open the ViralMint desktop app → the **MCP** page → **Setup** tab →
-click **Install for Claude Code / Cursor / Claude Desktop**. That writes the MCP
-server config *and* drops these skill files into your agent for you. The
-**Download skill files (.zip)** button gives you the same bundle to place by hand.
+**One command** (needs [Node.js](https://nodejs.org)):
 
-**Manual — Claude Code:** copy each `*/SKILL.md` folder into `~/.claude/skills/`.
-The same recipes are public at <https://github.com/tony158/viralmint-skills>, so
-you can also clone that repository and copy the folders from it.
+```bash
+npx skills add tony158/viralmint-skills
+```
+
+It lists the skills, lets you pick the ones you want, and asks which agents
+should get them (Claude Code, Cursor, Codex and others). For all of them in Claude
+Code, in every project, with no questions:
+
+```bash
+npx skills add tony158/viralmint-skills --skill '*' -a claude-code -g -y
+```
+
+Then connect the agent to ViralMint: the skills call its **MCP server** by name
+and do nothing without it. Open the
+[ViralMint desktop app](https://viralmint.net) → the **MCP** page →
+**Setup** tab, and use the one-click button or the one-line command shown there.
+
+**From the app, both at once:** on the same **Setup** tab, click **Install for
+Claude Code / Cursor / Claude Desktop**. That writes the MCP server config *and*
+drops these skill files into your agent for you. The **Download skill files
+(.zip)** button gives you the same bundle to place by hand.
+
+**Manual — Claude Code:** clone <https://github.com/tony158/viralmint-skills> and
+copy the skill folders you want into `~/.claude/skills/`.
 
 **Manual — Cursor:** copy the matching `cursor-rules/viralmint-*.mdc` files (in the
 download bundle and the public repository, generated from these same recipes) into
 your project's `.cursor/rules/` folder. They're "agent-requested" rules (`alwaysApply: false`), so
 Cursor applies them when your task matches.
 
-In all cases the MCP server must be **connected** (the Setup tab shows the one-line
-command / one-click button) — the skills reference its tools by name.
+`npx skills` is an open-source tool by Vercel, not ours. It collects anonymous usage
+data; set `DISABLE_TELEMETRY=1` to turn that off.
 
 ## Why local
 
