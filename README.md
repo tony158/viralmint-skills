@@ -40,9 +40,9 @@ but looks cheap on niche or brand-specific topics (a specific product, company o
 place keyword search can't find). For a premium result, the agent doesn't rely on
 stock alone — it builds a small clip pool and **blends** it with stock:
 
-- **AI images** (`tool_ai_image`) for hero shots stock can't cover (~$0.06 each on Nano Banana, $0.03 on FLUX.2 Klein).
+- **AI images** (`tool_ai_image`) for hero shots stock can't cover (~$0.03 each on Nano Banana 2.1, $0.04 on Nano Banana 3).
 - **AI video clips** (`tool_ai_video_clip`) for real motion — anchored to an AI
-  image or a frame of the source so the look stays cohesive (per-second cost).
+  image or a frame of the source so the look stays cohesive (priced per clip, by length).
 - **The user's own clips** — any b-roll, or Clipper outputs.
 
 Those get `import_clips_for_assembly`'d into a pool, then passed to

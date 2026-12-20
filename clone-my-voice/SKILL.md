@@ -12,7 +12,7 @@ Everything runs on-device via VoxCPM — the reference clip is never uploaded.
 ## Platform gate (check first)
 
 Voice cloning runs on **Windows (x64), macOS (Apple Silicon) and Linux** — not on Intel Macs — and needs the
-Voice Cloning engine installed (Settings → Voice Cloning, ~550 MB one-time).
+Voice Cloning engine installed (Settings → Voice Cloning, ~1.5 GB one-time).
 If a voxcpm call errors with a not-installed/unsupported message, tell the user
 exactly that — don't retry.
 
@@ -43,7 +43,7 @@ speaker's permission. Only after a yes:
   (`tts_provider` / `tts_voice`).
 
 ## Notes
-- **Synthesis is slow on CPU** (~5× real time: a 30 s voiceover ≈ 2.5 min).
+- **Synthesis is slow on CPU** (a 30 s voiceover takes 2–4 min).
   Always run via the returned `job_id` + `wait_for_job(timeout_seconds=900)`;
   warn the user long scripts take minutes.
 - Pricing: `tts:voxcpm` bills 2.5¢/1K characters **capped at 10¢ per

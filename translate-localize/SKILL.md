@@ -23,10 +23,21 @@ captions vs. full dub up front — the cost and feel are very different.
   translated word-by-word captions over it. Best when the user just needs the new
   audience to *read* along.
 - **`mode="full_dub"`** — translated captions **plus** an AI voice dub in the target
-  language. Bills the translate action **and** TTS (per ~1K characters). Pass
-  `voice_id` for the dub voice — defaults to `"Kore"` (Gemini 3.1 Flash TTS);
-  `"Puck"` is the recommended male alternative. Best when the video must *sound*
-  native.
+  language; the music and other sound under the speech are kept (up to 30 minutes). Bills the translate
+  action **and** TTS (per ~1K characters). Pass `voice_id` for the dub voice — defaults
+  to `"Kore"` (Gemini 3.1 Flash TTS); `"Puck"` is the recommended male alternative.
+  Best when the video must *sound* native.
+
+## Which one
+
+- **Captions** — the viewer should still hear the real person; quickest and cheapest.
+- **`full_dub` here** — one voice for everyone, no review: right for a single narrator
+  when the user wants it done in one call.
+- **The desktop app's Voice Studio → Dub** — to review the translation or give each
+  speaker a voice (or keep a speaker's own). The user reads and corrects every line
+  before paying and sees the price on the button. Several people talking, or a
+  translation that must be right, belongs there: tell the user to open it rather than
+  running `full_dub`.
 
 `target_language` is a 2-letter code — supported: `en es fr de it pt nl pl ru ja ko zh
 ar hi tr sv da no fi id vi`. Tune the caption look with `caption_style` and `emoji_style`.

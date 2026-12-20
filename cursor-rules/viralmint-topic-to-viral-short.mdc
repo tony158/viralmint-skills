@@ -42,14 +42,14 @@ quality, build a small clip pool and let the render **blend it with stock** inst
 of relying on stock alone. Offer this when the user cares about quality (or after a
 stock-only draft underwhelms):
 
-1. **AI images for hero shots** — `tool_ai_image(prompt=<concrete scene>)` (~$0.06
-   each on Nano Banana, $0.03 on FLUX.2 Klein). Concrete visual language wins. Use these as anchor frames for step 2.
+1. **AI images for hero shots** — `tool_ai_image(prompt=<concrete scene>)` (~$0.03
+   each on Nano Banana 2.1, $0.04 on Nano Banana 3). Concrete visual language wins. Use these as anchor frames for step 2.
 2. **AI video clips for shots stock can't carry** — `tool_ai_video_clip(prompt=...,
    start_image=<the AI image's downloaded path>)`, or skip the image step and anchor
    to the source's look directly with `source_video_id=<id>, start_timestamp=<t>`
    (recommended — the backend extracts the frame for you so the AI b-roll *continues*
-   the source aesthetic instead of hallucinating from a blank canvas). Per-second
-   cost that differs a lot by model — `tool_ai_video_clip`'s description lists every model's
+   the source aesthetic instead of hallucinating from a blank canvas). A per-clip
+   cost that differs a lot by model and length — `tool_ai_video_clip`'s description lists every model's
    price, and `tool_cost_estimate` prices your exact call. Each clip returns a `generated_video_id`
    (read it from the job's output after `wait_for_job`).
 3. **The user's own clips** — any b-roll they have, or Clipper outputs from
@@ -85,5 +85,5 @@ success — especially after a paid premium mix — spot-check it:
 ## Notes
 - Tell the user up front this is a 3–6 minute end-to-end workflow and offer to back out.
 - Let the user refine the script in chat before step 4 — rendering costs credits; iterating on the script does not.
-- Be honest about cost: a stock-only render (`ai_image_count=0`, `thumbnail_mode="frame"`) is about 2.5¢; the default adds AI images + an AI cover (~15¢); AI clips bill per second. To change a finished video, use `studio_edit` (free) then `studio_render` — never re-generate it. Offer the premium mix as an upgrade — don't force it on a quick draft. Before any paid step, `tool_cost_estimate(tool=<tool>, arguments={...})` shows the price + wall-clock first.
+- Be honest about cost: a stock-only render (`ai_image_count=0`, `thumbnail_mode="frame"`) is about 2.5¢; the default adds AI images + an AI cover (~9¢); AI clips bill per clip, by model and length. To change a finished video, use `studio_edit` (free) then `studio_render` — never re-generate it. Offer the premium mix as an upgrade — don't force it on a quick draft. Before any paid step, `tool_cost_estimate(tool=<tool>, arguments={...})` shows the price + wall-clock first.
 - If a `wait_for_job` times out, surface it and offer to re-run just the failed step.
