@@ -24,10 +24,10 @@ hook-driven script grounded in that data, then render.
 | [`polish-my-video`](polish-my-video/SKILL.md) | "Make this clip TikTok-ready" | Reframe → clean audio → cut dead air → captions → brand, via one-call presets |
 | [`hook-doctor`](hook-doctor/SKILL.md) | "Why does everyone skip this video?" | Scores the opening 3 seconds → critiques the visuals frame by frame → fixes it (tighter trim, stronger caption style, rewritten hook) |
 | [`translate-localize`](translate-localize/SKILL.md) | "Dub this into Spanish" | Translated captions, or a full AI voice dub (21 languages) |
-| [`clone-my-voice`](clone-my-voice/SKILL.md) | "Narrate this in my voice" | Clones your voice from a 10-30 s clip on your own computer (the recording never leaves it) → narrates videos and voice-overs in it |
+| [`clone-my-voice`](clone-my-voice/SKILL.md) | "Narrate this in my voice" | Clones your voice from a 10-30 s clip on your own computer (the recording never leaves it), or designs a new voice from a description → narrates videos and voice-overs in it |
 | [`brainrot-video`](brainrot-video/SKILL.md) | "Make a brainrot short about the Roman Empire" | Punchy voiceover over looping gameplay-style footage + bold captions |
 | [`channel-audit-to-plan`](channel-audit-to-plan/SKILL.md) | "Audit my last 5 uploads" | Extracts your hook/structure patterns → grounded next-video plan |
-| [`repurpose-every-platform`](repurpose-every-platform/SKILL.md) | "Repurpose this for TikTok, Shorts and Instagram" | One mp4 per aspect ratio + a platform→file map |
+| [`repurpose-every-platform`](repurpose-every-platform/SKILL.md) | "Repurpose this for TikTok, Shorts and Instagram" | One mp4 per aspect ratio in one ZIP, each named for its platforms (free) |
 | [`youtube-upload-kit`](youtube-upload-kit/SKILL.md) | "Get this ready for YouTube" | SEO title, description and tags → chapter markers → an .srt subtitle file → a thumbnail anchored to a real frame |
 | [`ai-short`](ai-short/SKILL.md) | "Make a 30-second AI ad for my café" | The AI Video director plans every shot (voiceover, dialogue or music + text) for free → you refine it → creates it at the quoted price |
 | [`motion-graphics-video`](motion-graphics-video/SKILL.md) | "Make an animated launch teaser" | Cloud AI writes a real HyperFrames composition (kinetic text / data cards / product showcase) → preview & export in the Motion Graphics studio |

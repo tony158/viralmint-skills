@@ -28,10 +28,13 @@ that is what makes the output good.
    It returns a job_id. This default uses stock footage + AI imagery. For a
    higher-quality look, build a clip pool first — see **Make it look premium** below.
 5. **Wait.** `wait_for_job(job_id=<gen job>, timeout_seconds=900)` (renders take 1–5 min).
-6. **Surface the result.** `list_videos(status="ready", limit=1)` → report the file
-   path and the AI-drafted title / description / tags.
+6. **Surface the result.** That answer is THIS job's result: `output_path` is the mp4, `app_url` opens it in
+   the app, and `get_video(video_id=<output.generated_video_id>)` has the AI-drafted
+   title / description / tags. Never take "the newest video" from `list_videos`:
+   another job may have finished in between.
+   Report the file path and the drafted metadata.
 7. **Offer multi-platform (optional).** Ask if they want it everywhere; if yes,
-   `repurpose_for_platforms(video_id=<from step 6>, platforms=["tiktok","youtube_shorts","instagram_feed"])`.
+   `repurpose_for_platforms(video_id=<the generated_video_id from step 6>, platforms=["tiktok","youtube_shorts","instagram_feed"])`.
 
 ## Make it look premium (mix AI + the user's own footage)
 
@@ -84,5 +87,6 @@ success — especially after a paid premium mix — spot-check it:
 ## Notes
 - Tell the user up front this is a 3–6 minute end-to-end workflow and offer to back out.
 - Let the user refine the script in chat before step 4 — rendering costs credits; iterating on the script does not.
-- Be honest about cost: a stock-only render (`ai_image_count=0`, `thumbnail_mode="frame"`) is about 2.5¢; the default adds AI images + an AI cover (~9¢); AI clips bill per clip, by model and length. To change a finished video, use `studio_edit` (free) then `studio_render` — never re-generate it. Offer the premium mix as an upgrade — don't force it on a quick draft. Before any paid step, `tool_cost_estimate(tool=<tool>, arguments={...})` shows the price + wall-clock first.
+- Be honest about cost: a stock-only render (`ai_image_count=0`, `thumbnail_mode="frame"`) is about 2.5¢; the default adds AI images + an AI cover (~9¢) on a script of a few sentences, and buys more AI images as the script grows: the 60–90 s script of step 3 comes to about $0.15–$0.30 on the default, so price it (`tool_cost_estimate`) and say the figure before step 4; AI clips bill per clip, by model and length. To change a finished video, use `studio_edit` (free) then `studio_render` — never re-generate it. Offer the premium mix as an upgrade — don't force it on a quick draft. Before any paid step, `tool_cost_estimate(tool=<tool>, arguments={...})` shows the price + wall-clock first.
+- Music: the render picks a fitting track by itself. When the user wants a particular one, `list_music_library` shows their tracks (pass one as `music_track`); none fits → `stock_music_search(q=<the kind of music>)` then `stock_music_save` adds a free-to-use track to that library for one download charge ("free to use" is the uploader's own word: say so).
 - If a `wait_for_job` times out, surface it and offer to re-run just the failed step.

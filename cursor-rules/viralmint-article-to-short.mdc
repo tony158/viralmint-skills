@@ -23,9 +23,11 @@ editable.
    Options: `provider` / `voice_id` (voice), `caption_style`, `ai_image_count`
    (AI images, 3¢ each, default 0), `thumbnail_mode="ai"` (an AI cover, 3¢).
 3. **Wait.** `wait_for_job(job_id=<job>, timeout_seconds=600)`.
-4. **Surface the result.** `list_videos(status="ready", limit=1)` → report the file
-   path + AI-drafted title / description / tags. Use `export_video` if they want a
-   different aspect ratio.
+4. **Surface the result.** That answer is THIS job's result: `output_path` is the mp4, `app_url` opens it in
+   the app, and `get_video(video_id=<output.generated_video_id>)` has the AI-drafted
+   title / description / tags. Never take "the newest video" from `list_videos`:
+   another job may have finished in between.
+   Use `export_video` if they want a different aspect ratio.
 5. **Changes.** The project is editable: `studio_edit(instruction=…, project_id=<project_id>)`
    (free) then `studio_render` — or tell the user to open `/stock/p/<project_id>` in
    the app. Never re-generate from the link to change one line.
@@ -57,7 +59,7 @@ a blended clip pool instead of stock alone:
 Be honest about cost: a stock-only render (`ai_image_count=0`, `thumbnail_mode="frame"` —
 what `tool_url_to_short` does by default) is about 2.5¢; `generate_video_studio`'s own default
 adds AI images and an AI cover (~9¢ for a short video, more for a long script). AI clips
-bill per second. Check `tool_cost_estimate` first and offer AI visuals as an upgrade.
+bill per clip, by model and length. Check `tool_cost_estimate` first and offer AI visuals as an upgrade.
 To change the video afterwards, use `studio_edit` (free) then `studio_render` — never re-generate.
 
 ## Verify quality before you call it done

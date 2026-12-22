@@ -58,8 +58,11 @@ All take `file_path` and return a `job_id` (→ `wait_for_job` → `output_path`
   real frame; pick the timestamp with `preview_frames` first)
 
 ## Notes
-- Most editing runs **locally and cheap** (FFmpeg/Whisper); `tool_ai_*` steps bill per
-  generation. For paid steps, `tool_cost_estimate(tool=..., arguments={...})` first.
+- Editing runs **locally and is free** (FFmpeg/Whisper): every `tool_chain` step, and
+  reframe, audio clean-up, silence removal, captions, zoom, sound effects, watermark,
+  speed, GIF and metadata on their own. The steps that call an AI model are paid:
+  `tool_auto_broll` ($0.03), `tool_auto_chapters` ($0.01), `tool_ai_thumbnail` ($0.03).
+  For those, `tool_cost_estimate(tool=..., arguments={...})` first.
 - `brand_kit` / `tool_watermark` need a logo saved in Settings → Brand Kit — say so if
   it errors with 400.
 - Don't re-encode needlessly: if the user only wants captions, call `tool_captions`, not

@@ -30,9 +30,12 @@ yourself, pick the strongest angle, and render a hook-first explainer.
    id>, aspect_ratio="9:16", visual_style="cinematic")` → `job_id`. The `source_id`
    records which article the video came from; footage is searched from the script, so
    name the story's concrete subjects in it.
-7. **Wait + surface.** `wait_for_job(job_id, timeout_seconds=900)` →
-   `list_videos(status="ready", limit=1)` → report the file path + AI-drafted title /
-   description / tags.
+7. **Wait + surface.** `wait_for_job(job_id, timeout_seconds=900)`.
+   That answer is THIS job's result: `output_path` is the mp4, `app_url` opens it in
+   the app, and `get_video(video_id=<output.generated_video_id>)` has the AI-drafted
+   title / description / tags. Never take "the newest video" from `list_videos`:
+   another job may have finished in between.
+   Report the file path and the drafted metadata.
 
 ## Make it look premium
 News topics are often brand/event-specific, where stock footage looks generic. For a

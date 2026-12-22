@@ -40,9 +40,10 @@ screens as floating browser mockups) straight to the Library. `wait_for_job` →
    in place. Iterate until it's right.
 4. **Export.** The composition is live in the desktop **Motion Graphics studio**
    (`/motion`). The user clicks **Export** there to render the MP4; then call
-   `motion_sync_renders()` to import it into the Library. Surface it with
-   `list_videos(status="ready", limit=1)` / `get_video`, and `export_video` for
-   other aspect ratios.
+   `motion_sync_renders()` to import it into the Library. It returns the imported
+   videos' `ids`: surface each with `get_video(video_id=<id>)` (not "the newest video"
+   from `list_videos`, which may be another job's), and `export_video` for other
+   aspect ratios.
 
 ## Writing a good brief
 

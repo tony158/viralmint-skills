@@ -42,8 +42,11 @@ fix that changes the outcome.
 Re-run `tool_hook_analysis` on the fixed file and report the before/after score.
 
 ## Notes
-- Analysis is cheap; every edit is a small flat prepaid fee. Quote multi-step
-  treatment plans with `tool_cost_estimate` and confirm before running.
+- The hook analysis is $0.02 a run (so a before/after pair is $0.04); looking at
+  frames and `critique_video` on its default model are free. The local edits (trim,
+  captions, auto-zoom, speed, laying a voice over, a cover from a frame) are free.
+  A re-voiced line costs the voice's price and a re-render the render's: quote
+  those with `tool_cost_estimate` and confirm before running.
 - Don't stack every fix — apply the one the diagnosis points at, re-score,
   iterate. The before/after score is the deliverable.
 - Systemic pattern (every video scores 4)? Zoom out to `channel-audit-to-plan`

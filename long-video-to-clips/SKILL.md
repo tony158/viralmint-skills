@@ -59,6 +59,9 @@ where you say (start/end accept seconds or "MM:SS" / "HH:MM:SS"). Chapter bounda
 `extract_video_chapters` map straight onto `time_ranges`.
 
 ## Notes
+- Price: the AI Auto-cut is $0.02 flat per run, whatever the number of clips. A link
+  that has to be downloaded first adds $0.01 (a link already in the Library is not
+  charged again). `extract_manual_clips` and `suggest_clips` are free.
 - Everything except the clip-scoring AI call runs locally — the source video and
   transcript never leave the machine.
 - `download_subtitles(url=<url>)` grabs the creator's captions (no Whisper, no download)

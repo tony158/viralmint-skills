@@ -31,13 +31,16 @@ can be repeated as often as the user likes; money is spent once, at create.
    It makes the Video Studio project and starts the render; it refuses with
    `price_changed` if the price moved — show the new price and ask again.
 5. **Wait.** `wait_for_job(job_id=<returned job>, timeout_seconds=1200)` —
-   AI clips take a few minutes. Then report the file path and the drafted
-   title / description / tags (`list_videos(status="ready", limit=1)`).
+   AI clips take a few minutes. Its answer is THIS job's result: report the file
+   path (`output_path`) and the drafted title / description / tags
+   (`get_video(video_id=<output.generated_video_id>)`); `app_url` opens it in the
+   app. Never take "the newest video" from `list_videos`: another job may have
+   finished in between.
 
 ## Remix a trending video
 
 1. `remix_read_source(url=<one video link>)` (or `scout_result_id=` / `downloaded_id=`)
-   — downloads, transcribes and studies it (~1–2¢; a video read before is free and
+   — downloads, transcribes and studies it (about 1¢ for the download; a video read before is free and
    instant). Returns `{brief}`: what it's about, why it went viral, the hook, pacing, look.
 2. Show the user *why it went viral* in a sentence, then offer the angles from
    `remix_angles()` (Similar video · Remake for my niche · Make a Part 2 · Rewrite its script).

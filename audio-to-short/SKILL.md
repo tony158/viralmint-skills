@@ -20,7 +20,11 @@ scene per sentence, each speaking in their recording) and renders it.
      recording outside 3 s – 8 min with a sentence to pass on. Longer source →
      ask the user which segment, or trim first (`tool_trim`).
    - If `speech` is false (music, ambience), stop — this skill is for spoken
-     audio. Suggest the desktop Music Visualizer instead.
+     audio. A song becomes a music video instead: `song_from_file(file_path=<path>,
+     rights_confirmed=true)` (only after the user says the song is theirs to use)
+     → `song_analyze` → `music_video_director` → `music_video_create` →
+     `studio_render`; each tool's description says what it costs. For a plain
+     waveform video, suggest the desktop Music Visualizer.
 2. **Sanity-check the transcript.** Read it back. If the transcript is garbled
    (heavy noise), suggest `tool_audio_enhance` on the source first, then re-stage.
 3. **Render.** `generate_video_studio(source_audio_id=<audio_id>,
@@ -37,9 +41,12 @@ scene per sentence, each speaking in their recording) and renders it.
      render again.
    - `caption_style` ("pop" — the default — / "viral" / "classic" / "bold") and `music_enabled` work
      as usual.
-4. **Wait + surface.** `wait_for_job(job_id, timeout_seconds=900)` →
-   `list_videos(status="ready", limit=1)` → report the file path + AI-drafted
-   title / description / tags.
+4. **Wait + surface.** `wait_for_job(job_id, timeout_seconds=900)`.
+   That answer is THIS job's result: `output_path` is the mp4, `app_url` opens it in
+   the app, and `get_video(video_id=<output.generated_video_id>)` has the AI-drafted
+   title / description / tags. Never take "the newest video" from `list_videos`:
+   another job may have finished in between.
+   Report the file path and the drafted metadata.
 
 ## Make it look premium
 
