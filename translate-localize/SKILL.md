@@ -26,7 +26,8 @@ captions vs. full dub up front — the cost and feel are very different.
   language; the music and other sound under the speech are kept (up to 30 minutes). Bills the translate
   action **and** TTS (per ~1K characters). Pass `voice_id` for the dub voice — defaults
   to `"Kore"` (Gemini 3.1 Flash TTS); `"Puck"` is the recommended male alternative.
-  Best when the video must *sound* native.
+  Best when the video must *sound* native. **It runs only with `confirm_cents`**, the most
+  the user agreed to pay (see "Show the price before a full dub" below).
 
 ## Which one
 
@@ -51,10 +52,17 @@ Loop one call per language (each is an independent render and bill). Confirm the
 and the rough cost before firing several.
 
 ## Notes
-- **Show the price before a full dub.** Call
-  `tool_cost_estimate(tool="tool_translate", arguments={"file_path": ..., "mode": "full_dub", "target_language": ...})`
-  first — full_dub adds TTS per 1K characters on top of the translate fee.
-  `captions_only` is much cheaper.
+- **Show the price before a full dub.** A dub is priced by its lines, known only once
+  the video is translated. Call `tool_translate(..., mode="full_dub", confirm_cents=0)`
+  first (always send the 0: an app older than 2026-12-23 has no such argument and refuses
+  the call, where a call without it would start the dub): nothing starts, and the
+  answer's `price_cents` is a guess for this file that errs high. If that call is refused
+  for the argument itself, the app is older: do not retry without it; tell the user the
+  `tool_cost_estimate` figure for the same call and get their yes before running it. Tell the user, then call again with `confirm_cents` = the
+  most they agree to pay. The job stops before any voice is bought if the real price is
+  higher: it fails with `output.price_cents` (the real price), and a call with that
+  figure makes the same dub. `captions_only` is a flat $0.03 and needs no confirm.
+  The Library door (`run_tool_on_asset(tool="translate")`) makes captions only.
 - The dub voice is Google Gemini 3.1 Flash TTS (legacy OpenAI voice names like
   `marin`/`cedar` still work as aliases, auto-mapped server-side); `captions_only`
   doesn't generate any voice.
